@@ -4,11 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Falaq – സൗജന്യ PDF-കൾ</title>
+<meta name="claude:search" content="A keyword search page for Islamic reading material (duas, reminders, stories) as PDFs, used as a link-in-bio page. Visitors type a word they saw in a post and tap the matching card to open it. Malayalam text on a purple gradient with gold accents. Other names: keyword library, link hub.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;800&family=Cinzel:wght@600;700&display=swap">
 <style>
 :root{--bg1:#241048;--bg2:#5a2aa3;--gold:#f2c46b;--card:rgba(255,255,255,.09);--line:rgba(242,196,107,.28)}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;font-family:"Noto Sans Malayalam",system-ui,sans-serif;color:#fff;background:linear-gradient(170deg,var(--bg1),var(--bg2));background-attachment:fixed}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
 .wrap{max-width:520px;margin:0 auto;padding:28px 16px 60px}
 .head{text-align:center}
 .logo{display:block;width:210px;max-width:70%;height:auto;border-radius:18px;margin:0 auto 16px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
@@ -16,6 +22,17 @@ body{margin:0;min-height:100vh;font-family:"Noto Sans Malayalam",system-ui,sans-
 .kick{font-family:Cinzel,serif;letter-spacing:.2em;font-size:11px;color:var(--gold);text-transform:uppercase}
 h1{margin:6px 0 8px;font-size:26px;font-weight:800;color:var(--gold)}
 .sub{font-size:14px;line-height:1.7;margin:0;opacity:.92}
+.sub small{display:block;opacity:.7;font-size:12px;margin-top:2px}
+</style>
+<div class="wrap">
+  <div class="head">
+    <img class="logo" alt="Falaq" src="falaq_logo_v2.jpg">
+    <div class="bis">بسم الله الرحمن الرحيم</div>
+    <div class="kick">Falaq · Duas &amp; Reminders</div>
+    <h1>സൗജന്യ PDF-കൾ</h1>
+    <p class="sub">പോസ്റ്റിൽ കണ്ട വാക്ക് എഴുതൂ.<br>ദുആയും ഓർമ്മപ്പെടുത്തലും പൂർണ്ണരൂപത്തിൽ ഇവിടെ കിട്ടും.</p>
+  </div>
+<style>
 .search{margin:22px 0 14px}
 .search input{width:100%;padding:14px 16px;border-radius:14px;border:2px solid var(--gold);background:rgba(0,0,0,.18);color:#fff;font:inherit;font-size:16px;outline:none}
 .search input::placeholder{color:rgba(255,255,255,.7)}
@@ -28,26 +45,20 @@ h1{margin:6px 0 8px;font-size:26px;font-weight:800;color:var(--gold)}
 .btn{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:9px 16px;border-radius:99px;background:var(--gold);color:#241048;font-weight:700;font-size:14px;text-decoration:none}
 .new{position:absolute;top:14px;right:14px;background:var(--gold);color:#241048;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px}
 .empty{text-align:center;padding:30px 10px;opacity:.85;font-size:14px;display:none}
+.note{margin-top:26px;text-align:center;font-size:11.5px;opacity:.6}
 </style>
-</head>
-<body>
-<div class="wrap">
-  <div class="head">
-    <img class="logo" alt="Falaq" src="logo%20(1).jpg">
-    <div class="bis">بسم الله الرحمن الرحيم</div>
-    <div class="kick">Falaq · Duas &amp; Reminders</div>
-    <h1>സൗജന്യ PDF-കൾ</h1>
-    <p class="sub">പോസ്റ്റിൽ കണ്ട വാക്ക് എഴുതൂ.<br>ദുആയും ഓർമ്മപ്പെടുത്തലും പൂർണ്ണരൂപത്തിൽ ഇവിടെ കിട്ടും.</p>
-  </div>
   <div class="search"><input id="q" type="search" placeholder="🌙 പോസ്റ്റിലെ വാക്ക് എഴുതൂ…" autocomplete="off"></div>
   <div id="list"></div>
   <div class="empty" id="empty">ഒന്നും കണ്ടില്ല 😕 വാക്ക് ശരിയാണോ എന്ന് നോക്കൂ.</div>
 </div>
 <script>
+/* ===== ഇവിടെ മാത്രം മാറ്റിയാൽ മതി =====
+   keyword: പോസ്റ്റിലെ വാക്ക് · tag: ഇംഗ്ലീഷ് അക്ഷരങ്ങളിൽ (സെർച്ചിന്) · ml: മലയാളം തലക്കെട്ട് · en: ഇംഗ്ലീഷ് വരി · url: PDF ലിങ്ക് · isNew: true ആണെങ്കിൽ "പുതിയത്" ബാഡ്ജ് */
 const ITEMS=[
- {keyword:"നിസ്കാരം",tag:"nisgaram salah dhikr",ml:"നമസ്കാരത്തിലെ ദിക്റുകൾ അർത്ഥസഹിതം",en:"Prayer dhikrs with meaning",url:"nisgaram_salah.pdf",isNew:true},
- {keyword:"കഅബ",tag:"kaaba",ml:"കഅബ കാണാൻ ആഗ്രഹിക്കുന്നവർക്കുള്ള ദുആ",en:"Dua to visit the Kaaba",url:"kaaba_dua%20(1).jpg",isNew:false},
- {keyword:"കുട്ടി ജനിക്കാൻ",tag:"kutti janikkan",ml:"സ്വാലിഹത്തായ കുട്ടി ജനിക്കാൻ",en:"Dua for a righteous child",url:"swaliha_kutti_dua.pdf",isNew:false}
+ {keyword:"നിസ്കാരം",tag:"nisgaram salah dhikr",ml:"നമസ്കാരത്തിലെ ദിക്റുകൾ അർത്ഥസഹിതം",en:"Prayer dhikrs with meaning",url:"nisgaram_pdf_v2.pdf",isNew:false},
+ {keyword:"കഅബ",tag:"kaaba",ml:"കഅബ കാണാൻ ആഗ്രഹിക്കുന്നവർക്കുള്ള ദുആ",en:"Dua to visit the Kaaba",url:"kaaba_photo_v2.jpg",isNew:false},
+ {keyword:"കുട്ടി ജനിക്കാൻ",tag:"kutti janikkan",ml:"സ്വാലിഹത്തായ കുട്ടി ജനിക്കാൻ",en:"Dua for a righteous child",url:"kutti_pdf_v2.pdf",isNew:false},
+ {keyword:"വാഹനം",tag:"vahanam vehicle travel dua",ml:"വാഹനത്തിൽ കയറുമ്പോൾ ചൊല്ലേണ്ട ദിക്ർ",en:"Dua when riding a vehicle",url:"vahanam_pdf_v2.pdf",isNew:true}
 ];
 const q=document.getElementById("q"),list=document.getElementById("list"),empty=document.getElementById("empty");
 const norm=s=>(s||"").toLowerCase();
@@ -62,5 +73,3 @@ function render(){
 }
 q.addEventListener("input",render);render();
 </script>
-</body>
-</html>
