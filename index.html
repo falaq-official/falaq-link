@@ -4,11 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Falaq – സൗജന്യ PDF-കൾ</title>
+<meta name="claude:search" content="A keyword search page for Islamic reading material (duas, reminders, stories) as PDFs, used as a link-in-bio page. Visitors type a word they saw in a post and tap the matching card to open it. Malayalam text on a purple gradient with gold accents. Other names: keyword library, link hub.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;800&family=Cinzel:wght@600;700&display=swap">
 <style>
 :root{--bg1:#241048;--bg2:#5a2aa3;--gold:#f2c46b;--card:rgba(255,255,255,.09);--line:rgba(242,196,107,.28)}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;font-family:"Noto Sans Malayalam",system-ui,sans-serif;color:#fff;background:linear-gradient(170deg,var(--bg1),var(--bg2));background-attachment:fixed}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
 .wrap{max-width:520px;margin:0 auto;padding:28px 16px 60px}
 .head{text-align:center}
 .logo{display:block;width:210px;max-width:70%;height:auto;border-radius:18px;margin:0 auto 16px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
@@ -16,6 +22,17 @@ body{margin:0;min-height:100vh;font-family:"Noto Sans Malayalam",system-ui,sans-
 .kick{font-family:Cinzel,serif;letter-spacing:.2em;font-size:11px;color:var(--gold);text-transform:uppercase}
 h1{margin:6px 0 8px;font-size:26px;font-weight:800;color:var(--gold)}
 .sub{font-size:14px;line-height:1.7;margin:0;opacity:.92}
+.sub small{display:block;opacity:.7;font-size:12px;margin-top:2px}
+</style>
+<div class="wrap">
+  <div class="head">
+    <img class="logo" alt="Falaq" src="logo%20(1).jpg">
+    <div class="bis">بسم الله الرحمن الرحيم</div>
+    <div class="kick">Falaq · Duas &amp; Reminders</div>
+    <h1>സൗജന്യ PDF-കൾ</h1>
+    <p class="sub">പോസ്റ്റിൽ കണ്ട വാക്ക് എഴുതൂ.<br>ദുആയും ഓർമ്മപ്പെടുത്തലും പൂർണ്ണരൂപത്തിൽ ഇവിടെ കിട്ടും.</p>
+  </div>
+<style>
 .search{margin:22px 0 14px}
 .search input{width:100%;padding:14px 16px;border-radius:14px;border:2px solid var(--gold);background:rgba(0,0,0,.18);color:#fff;font:inherit;font-size:16px;outline:none}
 .search input::placeholder{color:rgba(255,255,255,.7)}
@@ -28,24 +45,16 @@ h1{margin:6px 0 8px;font-size:26px;font-weight:800;color:var(--gold)}
 .btn{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:9px 16px;border-radius:99px;background:var(--gold);color:#241048;font-weight:700;font-size:14px;text-decoration:none}
 .new{position:absolute;top:14px;right:14px;background:var(--gold);color:#241048;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px}
 .empty{text-align:center;padding:30px 10px;opacity:.85;font-size:14px;display:none}
+.note{margin-top:26px;text-align:center;font-size:11.5px;opacity:.6}
 </style>
-</head>
-<body>
-<div class="wrap">
-  <div class="head">
-    <img class="logo" alt="Falaq" src="logo%20(1).jpg">
-    <div class="bis">بسم الله الرحمن الرحيم</div>
-    <div class="kick">Falaq · Duas &amp; Reminders</div>
-    <h1>സൗജന്യ PDF-കൾ</h1>
-    <p class="sub">പോസ്റ്റിൽ കണ്ട വാക്ക് എഴുതൂ.<br>ദുആയും ഓർമ്മപ്പെടുത്തലും പൂർണ്ണരൂപത്തിൽ ഇവിടെ കിട്ടും.</p>
-  </div>
   <div class="search"><input id="q" type="search" placeholder="🌙 പോസ്റ്റിലെ വാക്ക് എഴുതൂ…" autocomplete="off"></div>
   <div id="list"></div>
   <div class="empty" id="empty">ഒന്നും കണ്ടില്ല 😕 വാക്ക് ശരിയാണോ എന്ന് നോക്കൂ.</div>
 </div>
 <script>
 const ITEMS=[
- {keyword:"ഭർത്താവ്",tag:"bharthav husband dua",ml:"ഭർത്താവിന് വേണ്ടി ഭാര്യമാർ പതിവാക്കേണ്ട ദുആ",en:"Dua for the husband",url:"bharthav_dua_pdf.pdf",isNew:true},
+ {keyword:"തൗബ",tag:"tauba thauba repentance",ml:"തൗബ: ചെറിയൊരു രൂപം",en:"Tauba, a short guide",url:"tauba_pdf.pdf",isNew:true},
+ {keyword:"ഭർത്താവ്",tag:"bharthav husband dua",ml:"ഭർത്താവിന് വേണ്ടി ഭാര്യമാർ പതിവാക്കേണ്ട ദുആ",en:"Dua for the husband",url:"bharthav_dua_pdf.pdf",isNew:false},
  {keyword:"കുളിപ്പിക്കൽ",tag:"mayyith kulippikkal",ml:"മയ്യത്ത് കുളിപ്പിക്കുന്ന രീതി",en:"How to wash the deceased",url:"mayyith_kulippikkal_pdf.pdf",isNew:false},
  {keyword:"കണ്ണേറ്",tag:"kanneru evil eye dua",ml:"കണ്ണേറിൽ നിന്ന് രക്ഷ നേടാനുള്ള ദുആ",en:"Dua for protection from the evil eye",url:"kanneru_dua_pdf.pdf",isNew:false},
  {keyword:"മയ്യത്ത്",tag:"mayyith janaza nisgaram",ml:"മയ്യത്ത് നിസ്കാരം",en:"Janaza prayer",url:"mayyith_nisgaram_pdf_v3%20(1).pdf",isNew:false},
