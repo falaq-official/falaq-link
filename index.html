@@ -42,9 +42,6 @@ h1{margin:6px 0 8px;font-size:26px;font-weight:800;color:var(--gold)}
 .tag{font-family:Cinzel,serif;font-size:11px;letter-spacing:.18em;opacity:.7;text-transform:uppercase;margin-top:2px}
 .ml{font-weight:600;font-size:15px;margin-top:6px;line-height:1.5}
 .en{font-size:12.5px;opacity:.65;margin-top:3px}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.row .btn{margin-top:0}
-.btn.dl{background:transparent;color:var(--gold);border:2px solid var(--gold)}
 .btn{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:9px 16px;border-radius:99px;background:var(--gold);color:#241048;font-weight:700;font-size:14px;text-decoration:none}
 .new{position:absolute;top:14px;right:14px;background:var(--gold);color:#241048;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px}
 .empty{text-align:center;padding:30px 10px;opacity:.85;font-size:14px;display:none}
@@ -67,15 +64,14 @@ const ITEMS=[
  {keyword:"വാഹനം",tag:"vahanam vehicle travel dua",ml:"വാഹനത്തിൽ കയറുമ്പോൾ ചൊല്ലേണ്ട ദിക്ർ",en:"Dua when riding a vehicle",url:"vahanam_pdf_v2.pdf",isNew:false}
 ];
 const q=document.getElementById("q"),list=document.getElementById("list"),empty=document.getElementById("empty");
-async function dlFile(u){try{const r=await fetch(u);const b=await r.blob();const x=URL.createObjectURL(b);const a=document.createElement("a");a.href=x;a.download=decodeURIComponent(u).replace(/\s*\(1\)/,"");document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(x),4000)}catch(e){location.href=u}}
 const norm=s=>(s||"").toLowerCase();
 function render(){
   const k=norm(q.value.trim());
   const r=ITEMS.filter(i=>!k||norm([i.keyword,i.tag,i.ml,i.en].join(" ")).includes(k));
   list.innerHTML="";
   r.forEach(i=>{const d=document.createElement("div");d.className="card";
-    d.innerHTML='<div class="kw"></div><div class="tag"></div><div class="ml"></div><div class="en"></div><div class="row"><a class="btn rd" >📖 വായിക്കാം</a><a class="btn dl" href="#">⬇ PDF ഡൗൺലോഡ്</a></div>'+(i.isNew?'<span class="new">പുതുതായി</span>':'');
-    d.querySelector(".kw").textContent=i.keyword;d.querySelector(".tag").textContent=i.tag;d.querySelector(".ml").textContent=i.ml;d.querySelector(".en").textContent=i.en;var dl=d.querySelector(".dl");dl.onclick=function(e){e.preventDefault();dlFile(i.url)};d.querySelector(".rd").href="view.html?f="+encodeURIComponent(i.url);list.appendChild(d)});
+    d.innerHTML='<div class="kw"></div><div class="tag"></div><div class="ml"></div><div class="en"></div><a class="btn" target="_blank" rel="noopener">📖 വായിക്കാം</a>'+(i.isNew?'<span class="new">പുതുതായി</span>':'');
+    d.querySelector(".kw").textContent=i.keyword;d.querySelector(".tag").textContent=i.tag;d.querySelector(".ml").textContent=i.ml;d.querySelector(".en").textContent=i.en;d.querySelector(".btn").href=i.url;list.appendChild(d)});
   empty.style.display=r.length?"none":"block";
 }
 q.addEventListener("input",render);render();
