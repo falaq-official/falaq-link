@@ -43,8 +43,9 @@ h1{margin:6px 0 8px;font-size:26px;font-weight:800;color:var(--gold)}
 .ml{font-weight:600;font-size:15px;margin-top:6px;line-height:1.5}
 .en{font-size:12.5px;opacity:.65;margin-top:3px}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:99px;background:var(--gold);color:#241048;font-weight:700;font-size:14px;text-decoration:none;border:2px solid var(--gold)}
-.btn.dl{background:transparent;color:var(--gold)}
+.row .btn{margin-top:0}
+.btn.dl{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:9px 16px;border-radius:99px;background:var(--gold);color:#241048;font-weight:700;font-size:14px;text-decoration:none}
 .new{position:absolute;top:14px;right:14px;background:var(--gold);color:#241048;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px}
 .empty{text-align:center;padding:30px 10px;opacity:.85;font-size:14px;display:none}
 .note{margin-top:26px;text-align:center;font-size:11.5px;opacity:.6}
@@ -54,8 +55,11 @@ h1{margin:6px 0 8px;font-size:26px;font-weight:800;color:var(--gold)}
   <div class="empty" id="empty">ഒന്നും കണ്ടില്ല 😕 വാക്ക് ശരിയാണോ എന്ന് നോക്കൂ.</div>
 </div>
 <script>
+/* ===== ഇവിടെ മാത്രം മാറ്റിയാൽ മതി =====
+   keyword: പോസ്റ്റിലെ വാക്ക് · tag: ഇംഗ്ലീഷ് അക്ഷരങ്ങളിൽ (സെർച്ചിന്) · ml: മലയാളം തലക്കെട്ട് · en: ഇംഗ്ലീഷ് വരി · url: PDF ലിങ്ക് · isNew: true ആണെങ്കിൽ "പുതിയത്" ബാഡ്ജ് */
 const ITEMS=[
- {keyword:"തൗബ",tag:"tauba thauba repentance",ml:"തൗബ: ചെറിയൊരു രൂപം",en:"Tauba, a short guide",url:"tauba_pdf.pdf",isNew:true},
+ {keyword:" ജംഉം,ഖസ്റും",tag:"jam qasr jamu khasr safar travel prayer",ml:"യാത്രയിൽ നിസ്കാരം: ജംഅ്, ഖസ്‌ർ",en:"Combining and shortening prayers while travelling",url:"jam_qasr_full_pdf.pdf",isNew:true},
+ {keyword:"തൗബ",tag:"tauba thauba repentance",ml:"തൗബ: ചെറിയൊരു രൂപം",en:"Tauba, a short guide",url:"tauba_pdf.pdf",isNew:false},
  {keyword:"ഭർത്താവ്",tag:"bharthav husband dua",ml:"ഭർത്താവിന് വേണ്ടി ഭാര്യമാർ പതിവാക്കേണ്ട ദുആ",en:"Dua for the husband",url:"bharthav_dua_pdf.pdf",isNew:false},
  {keyword:"കുളിപ്പിക്കൽ",tag:"mayyith kulippikkal",ml:"മയ്യത്ത് കുളിപ്പിക്കുന്ന രീതി",en:"How to wash the deceased",url:"mayyith_kulippikkal_pdf.pdf",isNew:false},
  {keyword:"കണ്ണേറ്",tag:"kanneru evil eye dua",ml:"കണ്ണേറിൽ നിന്ന് രക്ഷ നേടാനുള്ള ദുആ",en:"Dua for protection from the evil eye",url:"kanneru_dua_pdf.pdf",isNew:false},
@@ -66,30 +70,17 @@ const ITEMS=[
  {keyword:"വാഹനം",tag:"vahanam vehicle travel dua",ml:"വാഹനത്തിൽ കയറുമ്പോൾ ചൊല്ലേണ്ട ദിക്ർ",en:"Dua when riding a vehicle",url:"vahanam_pdf_v2.pdf",isNew:false}
 ];
 const q=document.getElementById("q"),list=document.getElementById("list"),empty=document.getElementById("empty");
+async function dlFile(u){try{const r=await fetch(u);const b=await r.blob();const x=URL.createObjectURL(b);const a=document.createElement("a");a.href=x;a.download=decodeURIComponent(u).replace(/\s*\(1\)/,"");document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(x),4000)}catch(e){location.href=u}}
 const norm=s=>(s||"").toLowerCase();
-function fname(u){return decodeURIComponent(u).replace(/\s*\(1\)/,"")}
-async function dlFile(u){
-  try{
-    const r=await fetch(u);
-    if(!r.ok)throw 0;
-    const b=await r.blob();
-    const x=URL.createObjectURL(b);
-    const a=document.createElement("a");
-    a.href=x;a.download=fname(u);
-    document.body.appendChild(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(x),5000);
-  }catch(e){location.href=u}
-}
 function render(){
   const k=norm(q.value.trim());
   const r=ITEMS.filter(i=>!k||norm([i.keyword,i.tag,i.ml,i.en].join(" ")).includes(k));
   list.innerHTML="";
   r.forEach(i=>{const d=document.createElement("div");d.className="card";
-    d.innerHTML='<div class="kw"></div><div class="tag"></div><div class="ml"></div><div class="en"></div><div class="row"><a class="btn rd" target="_blank" rel="noopener">📖 വായിക്കാം</a><a class="btn dl">⬇ ഡൗൺലോഡ്</a></div>'+(i.isNew?'<span class="new">പുതുതായി</span>':'');
+    d.innerHTML='<div class="kw"></div><div class="tag"></div><div class="ml"></div><div class="en"></div><div class="row"><a class="btn rd" target="_blank" rel="noopener">📖 വായിക്കാം</a><a class="btn dl" href="#">⬇ ഡൗൺലോഡ്</a></div>'+(i.isNew?'<span class="new">പുതുതായി</span>':'');
     d.querySelector(".kw").textContent=i.keyword;d.querySelector(".tag").textContent=i.tag;d.querySelector(".ml").textContent=i.ml;d.querySelector(".en").textContent=i.en;
     d.querySelector(".rd").href=i.url;
-    const dl=d.querySelector(".dl");dl.href=i.url;dl.setAttribute("download",fname(i.url));
-    dl.addEventListener("click",function(e){e.preventDefault();dlFile(i.url)});
+    var dl=d.querySelector(".dl");dl.onclick=function(e){e.preventDefault();dlFile(i.url)};
     list.appendChild(d)});
   empty.style.display=r.length?"none":"block";
 }
